@@ -32,6 +32,8 @@
   footer{margin-top:50px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:18px}
   @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.grid,.kpis{grid-template-columns:1fr}h1{font-size:30px}}
+
+  .study{background:var(--card,#151e2c);border:1px solid var(--border,#303b50);border-radius:12px;padding:20px;margin:25px 0}.study h2{margin:0 0 6px}.inputs,.app-links{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.inputs label{display:grid;gap:4px}.inputs input,.inputs select{font:inherit;max-width:150px;color:inherit;background:#151d2a;border:1px solid #657487;padding:7px;border-radius:5px}.inputs{margin:14px 0}.study output{display:block;min-height:1.7em;font-weight:700;font-variant-numeric:tabular-nums}.study a,footer a,.kpi a,.card a{color:#95d9ff}.app-links{margin-top:10px}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fabb67;outline-offset:3px}
 </style>
 
 <link rel="canonical" href="https://investingstats.scheplick.com/">
@@ -45,41 +47,56 @@ if (['scheplick.com', 'www.scheplick.com'].includes(location.hostname)) {
 <div class="wrap">
   <div class="nav">
     <div class="brand"><span class="logo"></span> InvestingStats <small>· by scheplick</small></div>
-    <small>Updated May 2026</small>
+    <small>Reviewed November 2026</small>
   </div>
   <h1>The numbers that actually matter in investing.</h1>
-  <p class="lede">A curated dashboard of long-run market truths — the kind of facts that should anchor every portfolio decision. No noise, no hot takes, just the data.</p>
+  <p class="lede">Explore U.S. equity returns from 1928 through 2025, then use the same annual data to compare your own holding periods.</p>
   <div class="kpis">
-    <div class="kpi green"><div class="lbl">S&P 500 avg annual return</div><div class="val">~10%</div><div class="sub">Nominal, since 1928 (incl. dividends)</div></div>
-    <div class="kpi violet"><div class="lbl">Years in bull market</div><div class="val">79%</div><div class="sub">Of all years since 1928</div></div>
-    <div class="kpi red"><div class="lbl">Avg bear market drawdown</div><div class="val">-36%</div><div class="sub">Average peak-to-trough decline</div></div>
-    <div class="kpi amber"><div class="lbl">Dividends' share of total return</div><div class="val">~40%</div><div class="sub">Last 50 years of S&P 500 returns</div></div>
+    <div class="kpi green"><div class="lbl">Annualized total return</div><div class="val">10.02%</div><div class="sub">1928–2025 · dividends reinvested</div></div>
+    <div class="kpi violet"><div class="lbl">Positive calendar years</div><div class="val">72 / 98</div><div class="sub">Year-end to year-end · 1928–2025</div></div>
+    <div class="kpi red"><div class="lbl">Lowest calendar return</div><div class="val">−43.84%</div><div class="sub">1931 · nominal total return</div></div>
+    <div class="kpi amber"><div class="lbl">Highest calendar return</div><div class="val">+52.56%</div><div class="sub">1954 · nominal total return</div></div>
   </div>
+<section class="study" aria-labelledby="returns-title"><h2 id="returns-title">What did $10,000 become?</h2><p>Choose calendar years to see the result with dividends reinvested. Returns are nominal, before taxes and fees.</p><div class="inputs"><label>Starting year<select id="start"></select></label><label>Ending year<select id="end"></select></label></div><output id="growth" aria-live="polite"></output><p>Source: <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">NYU Stern historical U.S. returns</a>. The series includes predecessor index data before the S&amp;P 500 launched.</p></section>
   <div class="section-title">Long-run truths</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#10b981"></span>Time in market wins</h3><p>Since 1950, the S&P 500 has never had a negative total return over any 20-year holding period.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Bull beats bear</h3><p>Average bull market: 6.6 years, +339% cumulative. Average bear: 1.3 years, -36%.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#10b981"></span>Holding periods</h3><p>Choose a starting and ending year above to measure a specific holding period. The result depends on both dates.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Positive years</h3><p>72 of the 98 calendar years in this series had positive total returns. A positive year can still include a steep decline.</p></div>
     <div class="card"><h3><span class="dot" style="background:#8b5cf6"></span>Rule of 72</h3><p>72 ÷ annual return ≈ years to double. At 10% you double in ~7.2 years.</p></div>
   </div>
   <div class="section-title">Drawdowns & recoveries</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Intra-year pain is normal</h3><p>Since 1980 the S&P 500 has had an intra-year drop of 10%+ in most years — yet finished positive in roughly 75% of them.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Recovery time</h3><p>Average time to recover from a crash: ~2.5 years. The 1929 crash took 25 years to fully recover.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Shortest bear ever</h3><p>Feb-Mar 2020 (COVID): just 33 days from peak to trough.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Annual returns and drawdowns</h3><p>A calendar-year return measures two endpoints. A peak-to-trough drawdown requires prices between them.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Recovery math</h3><p>A 35% decline requires a 53.85% gain from the trough to recover.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Measuring recovery</h3><p>Price recovery and total-return recovery can occur on different dates because dividends contribute to total return.</p></div>
   </div>
   <div class="section-title">Concentration & winners</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>4% do all the work</h3><p>Just ~4% of US stocks account for essentially 100% of net stock market wealth created since 1926.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#8b5cf6"></span>Top-heavy index</h3><p>The top 10 names in the S&P 500 now represent roughly a third of the index by weight.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#10b981"></span>Dividends compound</h3><p>Dividend payers have beaten non-payers by ~2% per year over the last 90 years.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#22d3ee"></span>Where wealth creation concentrated</h3><p>In Bessembinder’s U.S. sample through 2016, about 4% of listed companies accounted for net stock-market wealth creation above Treasury bills. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2900447">Read the study</a>.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#8b5cf6"></span>Index concentration</h3><p>In a capitalization-weighted index, a 5%-weight stock gaining 10% contributes about half a percentage point when the other holdings are flat.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#10b981"></span>Dividends compound</h3><p>Reinvesting dividends purchases additional shares. The calculator above uses the total-return series.</p></div>
   </div>
   <div class="section-title">Behavior beats brilliance</div>
   <div class="grid">
-    <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Most traders lose</h3><p>~70% of active day traders lose money; only ~1% are consistently profitable over five years.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>Pros rarely beat the index</h3><p>Over 15 years, only ~15% of actively managed US funds beat their benchmark net of fees.</p></div>
-    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Algos dominate flow</h3><p>Roughly 90% of US equity trading volume is now executed by algorithms.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#ef4444"></span>Day trading evidence</h3><p>The Taiwan study of day traders covered 1992–2006. <a href="https://escholarship.org/uc/item/7k75v0qx">Read the authors’ results</a>.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#f59e0b"></span>A benchmark for active funds</h3><p>65% of active U.S. large-cap equity funds trailed the S&amp;P 500 in 2024. <a href="https://www.spglobal.com/spdji/en/spiva/article/spiva-us-year-end-2024/">SPIVA 2024 scorecard</a>.</p></div>
+    <div class="card"><h3><span class="dot" style="background:#3b82f6"></span>Compare trading outcomes</h3><p>Use <a href="https://traderstats.scheplick.com/">TraderStats</a> to compare trading-study populations and model costs per trade.</p></div>
   </div>
-  <footer>Data compiled from S&P Global, FRED, NYSE, Hartford Funds, and Bessembinder (2018). Educational use only — not investment advice.</footer>
+  <footer>Historical returns use Aswath Damodaran’s U.S. annual series at <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">NYU Stern</a>.<nav class="app-links" aria-label="Related tools"><a href="https://research.scheplick.com/">All research tools</a><a href="https://research.scheplick.com/history">Market history timeline</a></nav></footer>
 </div>
+<script>
+const annual = [[1928,43.81],[1929,-8.3],[1930,-25.12],[1931,-43.84],[1932,-8.64],[1933,49.98],[1934,-1.19],[1935,46.74],[1936,31.94],[1937,-35.34],[1938,29.28],[1939,-1.1],[1940,-10.67],[1941,-12.77],[1942,19.17],[1943,25.06],[1944,19.03],[1945,35.82],[1946,-8.43],[1947,5.2],[1948,5.7],[1949,18.3],[1950,30.81],[1951,23.68],[1952,18.15],[1953,-1.21],[1954,52.56],[1955,32.6],[1956,7.44],[1957,-10.46],[1958,43.72],[1959,12.06],[1960,0.34],[1961,26.64],[1962,-8.81],[1963,22.61],[1964,16.42],[1965,12.4],[1966,-9.97],[1967,23.8],[1968,10.81],[1969,-8.24],[1970,3.56],[1971,14.22],[1972,18.76],[1973,-14.31],[1974,-25.9],[1975,37.0],[1976,23.83],[1977,-6.98],[1978,6.51],[1979,18.52],[1980,31.74],[1981,-4.7],[1982,20.42],[1983,22.34],[1984,6.15],[1985,31.24],[1986,18.49],[1987,5.81],[1988,16.54],[1989,31.48],[1990,-3.06],[1991,30.23],[1992,7.49],[1993,9.97],[1994,1.33],[1995,37.2],[1996,22.68],[1997,33.1],[1998,28.34],[1999,20.89],[2000,-9.03],[2001,-11.85],[2002,-21.97],[2003,28.36],[2004,10.74],[2005,4.83],[2006,15.61],[2007,5.48],[2008,-36.55],[2009,25.94],[2010,14.82],[2011,2.1],[2012,15.89],[2013,32.15],[2014,13.52],[2015,1.38],[2016,11.77],[2017,21.61],[2018,-4.23],[2019,31.21],[2020,18.02],[2021,28.47],[2022,-18.04],[2023,26.06],[2024,24.88],[2025,17.78]];
+const start=document.querySelector('#start'),end=document.querySelector('#end'),result=document.querySelector('#growth');
+for(const [year] of annual){start.add(new Option(year,year));end.add(new Option(year,year))}
+start.value='2000';end.value='2025';
+function calculate(){
+  if(+start.value>+end.value){result.textContent='Choose an ending year on or after the starting year.';return}
+  const sample=annual.filter(([year])=>year>=+start.value&&year<=+end.value);
+  const factor=sample.reduce((v,[,rate])=>v*(1+rate/100),1);
+  const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  result.textContent=dollars.format(10000*factor)+' ending value · '+((factor**(1/sample.length)-1)*100).toFixed(2)+'% annualized over '+sample.length+' calendar year'+(sample.length===1?'':'s')+'.';
+}
+start.onchange=end.onchange=calculate;calculate();
+</script>
 </body>
 </html>
