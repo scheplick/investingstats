@@ -1,3 +1,4 @@
 <?php
-// Let WordPress and Yoast resolve this retired directory's public URL.
-require dirname(__DIR__) . '/index.php';
+// Former WordPress entry point. The production application is served by Vercel.
+header('Location: https://investingstats.scheplick.com/', true, 301);
+exit;
